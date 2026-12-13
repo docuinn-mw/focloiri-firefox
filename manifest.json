@@ -27,6 +27,12 @@
       "all_frames": false
     }
   ],
+  "commands": {
+    "toggle-enabled": {
+      "suggested_key": { "default": "Alt+Shift+D" },
+      "description": "Casadh Foclóirí air/as sa chluaisín seo (toggle on this tab)"
+    }
+  },
   "browser_specific_settings": {
     "gecko": {
       "id": "focloiri@docuinn.github.io",
