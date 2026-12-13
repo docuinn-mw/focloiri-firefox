@@ -8,8 +8,10 @@ teanglann.ie in a popup, with pronunciation audio in the three major dialects.
 ## Usage
 
 - The toolbar button toggles the dictionary on or off for the current tab
-  (the badge shows **AR** when on). While on, clicking ordinary text looks the
-  word up; links, buttons and form fields keep working normally.
+  (the badge shows **AR** when on). The same toggle is on **Alt+Shift+D**
+  (rebindable at `about:addons` → ⚙ → *Manage Extension Shortcuts*). While on,
+  clicking ordinary text looks the word up; links, buttons and form fields keep
+  working normally.
 - Alt+click looks a word up anywhere, at any time, even inside links and even
   with the toggle off.
 - Inside the popup, cross-references, entry links and suggestion links re-run

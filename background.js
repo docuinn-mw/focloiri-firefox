@@ -23,14 +23,22 @@ function setBadge(tabId, on) {
   browser.browserAction.setBadgeBackgroundColor({ tabId, color: '#2e7d32' });
 }
 
-browser.browserAction.onClicked.addListener((tab) => {
-  const on = !enabledTabs.has(tab.id);
-  if (on) enabledTabs.add(tab.id);
-  else enabledTabs.delete(tab.id);
-  setBadge(tab.id, on);
-  browser.tabs.sendMessage(tab.id, { type: 'setEnabled', enabled: on }).catch(() => {
+function toggleTab(tabId) {
+  const on = !enabledTabs.has(tabId);
+  if (on) enabledTabs.add(tabId);
+  else enabledTabs.delete(tabId);
+  setBadge(tabId, on);
+  browser.tabs.sendMessage(tabId, { type: 'setEnabled', enabled: on }).catch(() => {
     /* No content script in this tab (about:, addons.mozilla.org, PDF viewer…). */
   });
+}
+
+browser.browserAction.onClicked.addListener((tab) => toggleTab(tab.id));
+
+/* Keyboard shortcut (Alt+Shift+D unless the user rebinds it) — see
+   "commands" in manifest.json. */
+browser.commands.onCommand.addListener((command, tab) => {
+  if (command === 'toggle-enabled' && tab) toggleTab(tab.id);
 });
 
 browser.tabs.onRemoved.addListener((tabId) => enabledTabs.delete(tabId));
